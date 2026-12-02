@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Cookbook and heart illustration</title>
+  <desc id="desc">A dark green cookbook with a chef hat beside an outlined heart, surrounded by soft sage shapes and small leafy branches.</desc>
+  <defs>
+    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2eadb"/>
+      <stop offset="1" stop-color="#cbd9c6"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b5944"/>
+      <stop offset="1" stop-color="#243b2d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft background shape and ground -->
+  <path d="M105 246c-19-43 15-76 57-77 5-49 51-76 100-59 38-44 102-44 137-4 46-13 93 12 96 56 40 17 50 62 19 91-35 33-95 29-143 29H191c-38 0-69-10-86-36Z" fill="url(#sage)"/>
+  <ellipse cx="322" cy="299" rx="222" ry="19" fill="#c5d4bf" opacity=".75"/>
+
+  <!-- Left leafy branch -->
+  <g fill="#557e60" stroke="#557e60" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M125 278c-23-22-37-45-42-75" fill="none" stroke-width="4"/>
+    <path d="M101 239c-29-2-44-17-48-39 24 0 42 12 48 39Z"/>
+    <path d="M92 219c-24-14-31-33-23-53 20 12 29 29 23 53Z"/>
+    <path d="M119 265c-4-27 7-45 28-54 5 24-4 43-28 54Z"/>
+    <path d="M130 278c-23 2-39-8-46-28 22-4 39 5 46 28Z"/>
+  </g>
+
+  <!-- Right leafy branch -->
+  <g fill="#557e60" stroke="#557e60" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M515 278c23-22 37-45 42-75" fill="none" stroke-width="4"/>
+    <path d="M539 239c29-2 44-17 48-39-24 0-42 12-48 39Z"/>
+    <path d="M548 219c24-14 31-33 23-53-20 12-29 29-23 53Z"/>
+    <path d="M521 265c4-27-7-45-28-54-5 24 4 43 28 54Z"/>
+    <path d="M510 278c23 2 39-8 46-28-22-4-39 5-46 28Z"/>
+  </g>
+
+  <!-- Cookbook back cover -->
+  <path d="M210 78 371 48c12-2 23 6 25 18l30 193c2 12-6 23-18 25l-161 30c-12 2-23-6-25-18L192 101c-2-11 6-21 18-23Z" fill="#1f3428" opacity=".25"/>
+  <!-- Cookbook front -->
+  <path d="M177 91 345 56c12-3 23 5 26 17l34 192c2 12-6 23-18 26l-168 35c-12 2-23-6-26-18L160 117c-2-12 5-23 17-26Z" fill="url(#book)" stroke="#21392b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m188 103 31 211" fill="none" stroke="#6f8c73" stroke-width="5" opacity=".55"/>
+  <path d="m235 279 82-17" stroke="#8ba28a" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+
+  <!-- Chef hat emblem -->
+  <g transform="translate(258 132)" fill="none" stroke="#f6f4e9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 68c-14-2-22-13-19-26 2-9 10-15 20-15-3-17 9-29 24-29 12 0 21 8 23 19 14-5 29 4 30 19 1 13-7 23-20 26v30H22Z"/>
+    <path d="M44 56v31m27-31v31"/>
+  </g>
+
+  <!-- Heart -->
+  <path d="M405 160c-24-31-70-28-88 5-16 29-1 57 22 79l67 63 67-63c24-23 39-51 22-79-18-33-64-36-90-5Z" fill="#f7f5ee" stroke="#294333" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Decorative accent strokes -->
+  <g fill="none" stroke="#45664e" stroke-width="8" stroke-linecap="round">
+    <path d="m433 62 9-33"/>
+    <path d="m470 85 25-25"/>
+    <path d="m489 115 31-9"/>
+  </g>
+</svg>

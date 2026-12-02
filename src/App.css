@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@theme {
+  --color-main-background: #f8f6ef;
+  --color-secondary-surfaces: #dde7d8;
+  --color-primary-accent: #344638;
+  --color-heading-text: #292d27;
+  --color-cards-and-inputs: #ffffff;
+  --color-borders: #e9e2d4;
+  --color-descriptions: #77796f;
+  --color-soft-sage-hover: #dde7d8;
+  --color-small-labels: #648367;
+  --color-warm-accent: #b86a2b;
+  --radius-rounded: 8px;
+  --font-Font: "Noto+Sans, Georgian";
+}
+@import url(https://fonts.googleapis.com/css?family=Noto+Sans+Georgian:100,200,300,regular,500,600,700,800,900);
