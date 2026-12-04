@@ -26,13 +26,21 @@ export const ExpoleSection = () => {
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
 
   function handleSearch(e) {
     setSearchTerm(e.target.value);
+    setVisibleCount(12);
   }
   const filteredRecipes = [...recipes].filter((recipe) =>
     recipe?.strMeal.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+
+  const visibleRecipes = filteredRecipes.slice(0, visibleCount);
+  function handleLoadMore() {
+    console.log("Current visible count:", visibleCount);
+    setVisibleCount((prevCount) => prevCount + 12);
+  }
 
   useEffect(() => {
     const fetchRecipes = async () => {
@@ -86,8 +94,7 @@ export const ExpoleSection = () => {
             return { ...recipe, strCategory: activeRecipe };
           });
         }
-        const first12Recipes = flattenedRecipes.slice(0, 12);
-        setRecipes(first12Recipes);
+        setRecipes(flattenedRecipes);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -124,7 +131,11 @@ export const ExpoleSection = () => {
           <button
             aria-pressed={activeRecipe === cat.name ? "true" : "false"}
             key={cat.name}
-            onClick={() => setActiveRecipe(cat.name)}
+            onClick={() => {
+              setActiveRecipe(cat.name);
+              setVisibleCount(12);
+              setSearchTerm("");
+            }}
             className={`flex gap-2 items-center justify-center shrink-0 px-5 rounded-3xl text-nowrap py-2.5  cursor-pointer text-heading-text border border-borders  ${activeRecipe === cat.name ? "bg-primary-accent text-white font-semibold focus-visible:outline-primary-accent" : "bg-cards-and-inputs hover:bg-main-background focus-visible:outline-primary-accent"}`}
           >
             {cat?.icon} {cat.name}
@@ -133,10 +144,10 @@ export const ExpoleSection = () => {
       </div>
       <div className="flex justify-between items-center gap-4">
         <h2 className="mt-4 text-heading-text font-medium text-2xl">
-          All Recipes
+          {activeRecipe}
         </h2>
         <span className="font-medium text-descriptions text-sm">
-          Showing {recipes.length} recipes
+          Showing {visibleRecipes.length} recipes
         </span>
       </div>
       {isLoading ? (
@@ -171,11 +182,21 @@ export const ExpoleSection = () => {
             />
           ) : (
             <div className="my-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-5">
-              {filteredRecipes.map((recipe) => (
+              {visibleRecipes.map((recipe) => (
                 <ExploreRecipeCard key={recipe.idMeal} {...recipe} />
               ))}
             </div>
           )}
+          <div className="flex justify-end my-8  ">
+            {visibleRecipes.length < filteredRecipes.length && (
+              <button
+                onClick={handleLoadMore}
+                className="w-fit self-end cursor-pointer py-2.5 px-5 bg-primary-accent text-center rounded-xl text-white font-semibold  hover:bg-[#314034] text-sm transition-colors focus:outline-primary-accent"
+              >
+                Load more
+              </button>
+            )}
+          </div>
         </div>
       )}
     </section>
